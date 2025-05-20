@@ -1,0 +1,40 @@
+import React from 'react';
+import { FaGoogle } from 'react-icons/fa';
+import { Link } from 'react-router';
+
+const Login = () => {
+    return (
+        <>
+            <section className="px-4 mx-auto max-w-7xl dynapuff my-10">
+                <div className="w-full py-6 mx-auto md:w-3/5 lg:w-2/5">
+                    <h1 className="mb-1 text-xl font-medium text-center text-gray-800 md:text-3xl poetsen">Login Now</h1>
+                    <p className="mb-2 text-sm font-normal text-center text-gray-700 md:text-base">
+                        Don't have an account?
+                        <Link to="/register" className="text-[#93A267] ml-1 font-bold hover:text-[#CADBB7] ">Register Now</Link>
+                    </p>
+                    <form className="mt-8 space-y-4">
+                        <label className="block">
+                            <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Your Email</span>
+                            <input className="form-input bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]" type="email" placeholder="Enter Your Email" inputmode="email" required />
+                        </label>
+                        <label className="block">
+                            <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Your Password</span>
+                            <input className="form-input bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]" type="password" placeholder='Enter Your Password' required />
+                        </label>
+                        <div class="my-2">
+                            <a href="#" class="text-sm text-gray-700 underline hover:text-[#93A267]">Forgot password</a>
+                        </div>
+                        <input type="submit" className="w-full bg-[#93A267] sour-gummy py-2 rounded-lg md:text-lg text-white hover:bg-[#485935] cursor-pointer" value="Login" />
+                    </form>
+                    {/* google sign in */}
+                    <button className="flex items-center justify-center gap-1 bg-[#93A267] sour-gummy text-white py-2 md:text-lg w-full mt-3 rounded-lg hover:bg-[#485935] cursor-pointer">
+                        <FaGoogle className='' />
+                        Login with Google
+                    </button>
+                </div>
+            </section>
+        </>
+    );
+};
+
+export default Login;
