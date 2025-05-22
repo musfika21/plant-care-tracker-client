@@ -48,7 +48,9 @@ const Router = createBrowserRouter([
             },
             {
                 path: "/update-Plant",
-                Component: UpdatePlant,
+                loader: ({params}) => fetch(`http://localhost:3000/plants/${params.id}`),
+                hydrateFallbackElement: <Loader/>,
+                Component: UpdatePlant
             },
             {
                 path: '/plant-Details/:id',

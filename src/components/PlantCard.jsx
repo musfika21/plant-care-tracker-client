@@ -22,8 +22,8 @@ const PlantCard = ({plant}) => {
                         <p className={`${theme ? 'bg-gray-800' : 'text-gray-800'}`}>{cutDescription}</p>
                     </div>
                     <div className='flex justify-between'>
-                        <Link to={`'/plant-Details/${_id}`}><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FcViewDetails />View More</button></Link>
-                        <Link to='/update-Plant'><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FaRegEdit />Update</button></Link>
+                        <Link to={`/plant-Details/${_id}`}><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FcViewDetails />View More</button></Link>
+                        <Link to={`/update-Plant/${_id}`}><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FaRegEdit />Update</button></Link>
                         <button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><RiDeleteBin6Line />Delete</button>
                     </div>
                 </div>
