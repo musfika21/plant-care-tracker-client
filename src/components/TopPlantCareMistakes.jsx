@@ -1,6 +1,10 @@
-import React from 'react';
+import React, { useContext } from 'react';
+import { AuthContext } from '../Context/AuthContext';
 
 const TopPlantCareMistakes = () => {
+
+  const {theme} = useContext(AuthContext)
+
   const mistakes = [
     "Overwatering plants too frequently",
     "Not enough sunlight for indoor plants",
@@ -14,8 +18,8 @@ const TopPlantCareMistakes = () => {
       <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold dark-03 mb-6 text-center poetsen">🌱 Top Plant Care Mistakes</h2>
       <ul className="space-y-4 max-w-3xl mx-auto">
         {mistakes.map((mistake, index) => (
-          <li key={index} className="bg-white shadow-md rounded-xl p-4 border-l-4 border-[#485935]">
-            <p className="text-gray-700 text-xs  sm:text-sm md:text-sm lg:text-base xl:text-lg">❌ {mistake}</p>
+          <li key={index} className={`${theme ? 'bg-[#78757576]' : 'bg-[#FBFBFB]'} shadow-md rounded-xl p-4 border-l-4 border-[#485935]`}>
+            <p className={`${theme ? 'dark-01' : 'text-gray-700'} text-xs  sm:text-sm md:text-sm lg:text-base xl:text-lg`}>❌ {mistake}</p>
           </li>
         ))}
       </ul>

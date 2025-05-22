@@ -1,25 +1,63 @@
-import React, { useContext, useState } from 'react';
-
+import React, { useContext } from 'react';
+import Swal from 'sweetalert2';
+import { AuthContext } from '../Context/AuthContext';
 
 const AddPlant = () => {
+
+    const {theme} = useContext(AuthContext)
+
+    const handleAddPlant = (e) =>{
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+        const newPlant = Object.fromEntries(formData)
+        console.log(newPlant)
+        
+        // send data to the database
+        fetch('http://localhost:3000/plants', {
+            method: 'POST',
+            headers: {
+                'content-type' : 'application/json'
+            },
+            body: JSON.stringify(newPlant)
+        })
+        .then((res) => res.json())
+        .then((data) =>{
+             if (data.insertedId) {
+                    Swal.fire({
+                        position: "top-end",
+                        icon: "success",
+                        title: "Your work has been saved",
+                        showConfirmButton: false,
+                        timer: 1500
+                    });
+                }
+            console.log('after adding in the db', data);
+        })
+    }
+
     return (
-        <div className="max-w-3xl mx-auto p-6 bg-white shadow rounded-xl mt-10 dynapuff">
-            <h2 className="text-2xl font-bold text-green-700 mb-6 text-center poetsen">🌿 Add a New Plant</h2>
-            <form onSubmit='' className="space-y-5">
+        <div className={`max-w-3xl mx-auto p-6 ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} shadow rounded-xl my-10 dynapuff`}>
+            <h2 className={`text-2xl font-bold ${theme? 'dark-02' : 'dark-04'} mb-6 text-center poetsen`}>🌿 Add a New Plant</h2>
 
+            <form onSubmit={handleAddPlant} className="space-y-5">
+
+                {/* photo */}
                 <label className="block">
-                    <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Plant Photo URL</span>
-                    <input className="form-input bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]" type="text" placeholder="Photo URL" required />
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Plant Photo URL</span>
+                    <input className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="text" placeholder="Photo URL" name='photo' required />
                 </label>
 
+                {/* name */}
                 <label className="block">
-                    <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Enter Plant Name</span>
-                    <input className="form-input bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]" type="text" placeholder="Plant Name" required />
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Enter Plant Name</span>
+                    <input className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="text" placeholder="Plant Name" name='plantName' required />
                 </label>
 
+                {/* category */}
                 <label className='block'>
-                    <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Plant Category</span>
-                    <select name="category" onChange='' required className="select bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]">
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Plant Category</span>
+                    <select name="category" required className={`select ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`}>
                         <option value="">Select Category</option>
                         <option value="succulent">Succulent</option>
                         <option value="fern">Fern</option>
@@ -29,27 +67,57 @@ const AddPlant = () => {
                     </select>
                 </label>
 
+                {/* description */}
+                <label className='block'>
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Plant Description</span>
+                    <textarea name="description" placeholder="Description" required className={`textarea ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935] resize-none`} />
+                </label>
 
-                <textarea name="description" onChange='' placeholder="Description" required className="textarea textarea-bordered w-full" />
-
-                <select name="careLevel" onChange='' required className="select select-bordered w-full">
-                    <option value="">Select Care Level</option>
+                {/* level */}
+                <select name="careLevel" required className={`select ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`}>
+                    <option value="">Select Plant's Care Level</option>
                     <option value="easy">Easy</option>
                     <option value="moderate">Moderate</option>
                     <option value="difficult">Difficult</option>
                 </select>
 
-                <input type="text" name="wateringFrequency" placeholder="Watering Frequency (e.g., every 3 days)" required className="input input-bordered w-full" />
+                {/* watering */}
+                <label className='block'>
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Watering Frequency</span>
+                    <input type="text" name="wateringFrequency" placeholder=" (e.g., every 3 days)" required className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} />
+                </label>
 
-                <input type="date" name="lastWatered" required className="input input-bordered w-full" />
-                <input type="date" name="nextWatering" required className="input input-bordered w-full" />
+                {/* last date */}
+                <label className='block'>
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Last Watering Date</span>
+                    <input type="date" name="lastWatered" required className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} />
+                </label>
 
-                <input type="text" name="healthStatus" placeholder="Health Status" required className="input input-bordered w-full" />
+                {/* next date */}
+                <label className='block'>
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Next Watering Date</span>
+                    <input type="date" name="nextWatering" required className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} />
+                </label>
 
-                <input type="email" name="userEmail" disabled className="input input-bordered w-full bg-gray-100" />
-                <input type="text" name="userName" disabled className="input input-bordered w-full bg-gray-100" />
+                {/* health status */}
+                <label className='block'>
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Watering Frequency</span>
+                    <input type="text" name="healthStatus" placeholder="Health Status" required className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} />
+                </label>
 
-                <button type="submit" className="btn btn-success w-full">Add Plant</button>
+                {/* user name */}
+                <label className="block">
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Your Name</span>
+                    <input className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="text" placeholder="Enter your name" name='userName' required />
+                </label>
+                {/* user email */}
+                <label className="block">
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Your Email</span>
+                    <input className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="email" placeholder="Enter your email" name='userEmail' required />
+                </label>
+                
+
+                <input type="submit" className="w-full bg-[#93A267] sour-gummy py-2 rounded-lg md:text-lg text-white hover:bg-[#485935] cursor-pointer" value="Add Plant" />
             </form>
         </div>
     );

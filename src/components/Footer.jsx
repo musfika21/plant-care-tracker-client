@@ -1,11 +1,15 @@
 import React from 'react';
 import logo from '../assets/logo.png'
 import { FaFacebook, FaInstagram, FaYoutube } from 'react-icons/fa';
+import { useContext } from 'react';
+import { AuthContext } from '../Context/AuthContext';
 
 const Footer = () => {
+    const {theme} = useContext(AuthContext)
+
     return (
-        <div>
-            <footer className="footer footer-horizontal footer-center bg-[#FBFBFB] dark-04 text-primary-content p-10">
+        <div className={`sour-gummy py-4 ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'}`}>
+            <footer className={`footer footer-horizontal footer-center ${theme ? 'dark-02' : 'dark-04'} text-primary-content p-10`}>
                 <aside>
                     <div className='w-2/12'>
                         <img src={logo}/>

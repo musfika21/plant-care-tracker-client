@@ -1,0 +1,95 @@
+import React, { useEffect, useState } from 'react';
+import { AuthContext } from './AuthContext';
+import { 
+    createUserWithEmailAndPassword,
+    GithubAuthProvider, 
+    GoogleAuthProvider, 
+    onAuthStateChanged, 
+    signInWithEmailAndPassword, 
+    signInWithPopup, 
+    signOut 
+} from 'firebase/auth';
+import { auth } from '../firebase.init';
+
+const AuthProvider = ({children}) => {
+
+    // PROVIDER
+    const googleProvider = new GoogleAuthProvider();
+    const githubProvider = new GithubAuthProvider();
+
+    // STATES
+    const [ user, setUser ] = useState(null);
+    const [ theme, setTheme ] = useState(false);
+
+    // theme in the local storage
+    useEffect(() =>{
+        const savedTheme = localStorage.getItem('theme');
+        if(savedTheme){
+            setTheme( savedTheme === 'dark' );
+        }
+    }, []);
+
+    // toggle theme
+    const toggleTheme = () => {
+    setTheme((prevDark) => {
+      const newTheme = !prevDark ? "dark" : "light";
+      localStorage.setItem("theme", newTheme);
+      return !prevDark;
+    });
+  };
+  useEffect(() => {
+  document.body.className = theme ? 'dark' : '';
+}, [theme]);
+
+    // create a user with email and password
+    const createUser = (email, password) =>{
+        return createUserWithEmailAndPassword(auth, email, password)
+    };
+
+    // Login User
+    const loginUser = (email, password) =>{
+        return signInWithEmailAndPassword(auth, email, password)
+    }
+
+    // Google Login User
+    const GoogleLogin = () =>{
+        return signInWithPopup(auth, googleProvider);
+    }
+
+    // GitHub Login User
+    const GitHubLogin = () =>{
+        return signInWithPopup(auth, githubProvider);
+    }
+
+    // Logout User
+    const logout = () =>{
+        return signOut(auth);
+    }
+
+    // Observer
+    useEffect(() =>{
+        const unsubscribe = onAuthStateChanged(auth, (currentUser) =>{
+            setUser(currentUser)
+        });
+        return () =>{
+            unsubscribe();
+        }
+    })
+
+    // User Info
+    const userInfo = {
+        user,
+        createUser,
+        loginUser,
+        GoogleLogin,
+        GitHubLogin,
+        theme,
+        toggleTheme,
+        logout
+    };
+
+    return <AuthContext.Provider value={userInfo}>
+            {children}
+        </AuthContext.Provider>;
+};
+export default AuthProvider;

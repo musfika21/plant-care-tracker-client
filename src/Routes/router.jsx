@@ -10,6 +10,8 @@ import UpdatePlant from "../Pages/UpdatePlant";
 import ErrorPage from "../Pages/ErrorPage";
 import Profile from "../Pages/Profile";
 import AllPlants from "../Pages/AllPlants";
+import DetailsPlant from "../Pages/DetailsPlant";
+import Loader from "../components/Loader";
 
 const Router = createBrowserRouter([
     {
@@ -19,6 +21,8 @@ const Router = createBrowserRouter([
             {
                 index: true,
                 Component: Home,
+                loader: () => fetch('http://localhost:3000/plants'),
+                hydrateFallbackElement: <Loader/>
             },
             {
                 path: "/login",
@@ -38,11 +42,19 @@ const Router = createBrowserRouter([
             },
             {
                 path: '/all-Plants',
-                Component: AllPlants
+                Component: AllPlants,
+                loader: () => fetch('http://localhost:3000/plants'),
+                hydrateFallbackElement: <Loader/>
             },
             {
                 path: "/update-Plant",
                 Component: UpdatePlant,
+            },
+            {
+                path: '/plant-Details/:id',
+                loader: ({params}) => fetch(`http://localhost:3000/plants/${params.id}`),
+                hydrateFallbackElement: <Loader/>,
+                Component: DetailsPlant
             },
             {
                 path: "/*",
