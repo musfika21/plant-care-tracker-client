@@ -1,12 +1,15 @@
 import React, { useContext } from 'react';
 import { FaGithub, FaGoogle } from 'react-icons/fa';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 import Swal from 'sweetalert2';
+import { Bounce, toast } from 'react-toastify';
 
 const Login = () => {
 
-    const { loginUser, GoogleLogin, GitHubLogin } = useContext(AuthContext)
+    const { loginUser, GoogleLogin, GitHubLogin, theme } = useContext(AuthContext);
+    const navigate = useNavigate();
+    const location = useLocation();
 
     const handleLogin = (e) => {
         e.preventDefault();
@@ -22,12 +25,13 @@ const Login = () => {
                     icon: "success",
                     draggable: true
                 });
+                navigate(location?.state || "/");
             })
             .catch((error) => {
-                Swal.fire({
-                    icon: "error",
-                    title: "Oops...",
-                    text: "Something went wrong!"
+                toast.error("Something Wrong", {
+                    position: "top-right",
+                    className: "bg-red-100 text-red-800 border border-red-300 font-medium rounded-lg shadow-md px-4 py-3",
+                    icon: "❌",
                 });
             })
     }
@@ -42,10 +46,10 @@ const Login = () => {
                 });
             })
             .catch((error) => {
-                Swal.fire({
-                    icon: "error",
-                    title: "Oops...",
-                    text: "Something went wrong!"
+                toast.error("Something Wrong", {
+                    position: "top-right",
+                    className: "bg-red-100 text-red-800 border border-red-300 font-medium rounded-lg shadow-md px-4 py-3",
+                    icon: "❌",
                 });
             })
     }
@@ -60,10 +64,10 @@ const Login = () => {
                 });
             })
             .catch((error) => {
-                Swal.fire({
-                    icon: "error",
-                    title: "Oops...",
-                    text: "Something went wrong!"
+                toast.error("Something Wrong", {
+                    position: "top-right",
+                    className: "bg-red-100 text-red-800 border border-red-300 font-medium rounded-lg shadow-md px-4 py-3",
+                    icon: "❌",
                 });
             })
     }
@@ -72,24 +76,24 @@ const Login = () => {
         <>
             <section className="px-4 mx-auto max-w-7xl dynapuff my-10 ">
                 <div className="w-full py-6 mx-auto md:w-3/5 lg:w-2/5">
-                    <h1 className="mb-1 text-xl font-medium text-center text-gray-800 md:text-3xl poetsen">Login Now</h1>
-                    <p className="mb-2 text-sm font-normal text-center text-gray-700 md:text-base">
+                    <h1 className={`mb-1 text-xl font-medium text-center ${theme ? "text-gray-100" : "text-gray-800"} md:text-3xl poetsen`}>Login Now</h1>
+                    <p className={`mb-2 text-sm font-normal text-center ${theme ? "text-gray-50" : "text-gray-700"} md:text-base`}>
                         Don't have an account?
-                        <Link to="/register" className="text-[#93A267] ml-1 font-bold hover:text-[#CADBB7] ">Register Now</Link>
+                        <Link to="/register" className="text-[#93A267] ml-1 font-bold hover:text-[#CADBB7]">Register Now</Link>
                     </p>
                     <form
                         onSubmit={handleLogin}
                         className="mt-8 space-y-4">
                         <label className="block">
-                            <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Your Email</span>
-                            <input className="form-input bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]" type="email" placeholder="Enter Your Email" inputmode="email" required />
+                            <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Your Email</span>
+                            <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="email" placeholder="Enter Your Email" inputmode="email" required />
                         </label>
                         <label className="block">
-                            <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Your Password</span>
-                            <input className="form-input bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]" type="password" placeholder='Enter Your Password' required />
+                            <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Your Password</span>
+                            <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="password" placeholder='Enter Your Password' required />
                         </label>
                         <div class="my-2">
-                            <a href="#" class="text-sm text-gray-700 underline hover:text-[#93A267]">Forgot password</a>
+                            <a href="#" class={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Forgot password</a>
                         </div>
                         <input type="submit" className="w-full bg-[#93A267] sour-gummy py-2 rounded-lg md:text-lg text-white hover:bg-[#485935] cursor-pointer" value="Login" />
                     </form>

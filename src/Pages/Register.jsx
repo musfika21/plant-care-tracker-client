@@ -3,10 +3,11 @@ import { Link, useNavigate } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 import Swal from 'sweetalert2';
 import { useState } from 'react';
+import { toast } from 'react-toastify';
 
 const Register = () => {
 
-    const { createUser } = useContext(AuthContext);
+    const { createUser, theme } = useContext(AuthContext);
     const navigate = useNavigate();
 
     const [errorMessage, setErrorMessage] = useState('');
@@ -49,6 +50,11 @@ const Register = () => {
             })
             .catch((error) => {
                 setErrorMessage(error.message);
+                toast.error(error.message, {
+                    position: "top-right",
+                    className: "bg-red-100 text-red-800 border border-red-300 font-medium rounded-lg shadow-md px-4 py-3",
+                    icon: "❌",
+                });
             })
     }
 
@@ -57,8 +63,8 @@ const Register = () => {
         <>
             <section className="px-4 mx-auto max-w-7xl dynapuff mt-10">
                 <div className="w-full py-6 mx-auto md:w-3/5 lg:w-2/5">
-                    <h1 className="mb-1 text-xl font-medium text-center text-gray-800 md:text-3xl poetsen">Create your Free Account</h1>
-                    <p className="mb-2 text-sm font-normal text-center text-gray-700 md:text-base">
+                    <h1 className={`mb-1 text-xl font-medium text-center ${theme ? "text-gray-100" : "text-gray-800"} md:text-3xl poetsen`}>Create your Free Account</h1>
+                    <p className={`mb-2 text-sm font-normal text-center ${theme ? "text-gray-50" : "text-gray-700"} md:text-base`}>
                         Already have an account?
                         <Link to="/login" className="text-[#93A267] ml-1 font-bold hover:text-[#CADBB7] ">Login</Link>
                     </p>
@@ -67,23 +73,23 @@ const Register = () => {
                         className="mt-8 space-y-4">
                         {/* name */}
                         <label className="block">
-                            <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Name</span>
-                            <input className="form-input bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]" type="text" name='name' placeholder="Enter Your Name" required />
+                            <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Name</span>
+                            <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="text" name='name' placeholder="Enter Your Name" required />
                         </label>
                         {/* photo */}
                         <label className="block">
-                            <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Photo URL</span>
-                            <input className="form-input bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]" type="text" name='photo' placeholder="Enter Your Photo URL" />
+                            <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Photo URL</span>
+                            <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="text" name='photo' placeholder="Enter Your Photo URL" />
                         </label>
                         {/* email */}
                         <label className="block">
-                            <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Your Email</span>
-                            <input className="form-input bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]" type="email" name='email' placeholder="Enter Your Email" inputmode="email" required />
+                            <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Your Email</span>
+                            <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="email" name='email' placeholder="Enter Your Email" inputmode="email" required />
                         </label>
                         {/* password */}
                         <label className="block">
-                            <span className="block mb-1 text-sm md:text-lg font-medium text-gray-700 poetsen">Create a password</span>
-                            <input className="form-input bg-[#FBFBFB] w-full p-2 border border-gray-200 focus:outline-[#485935]" type="password" name='password' placeholder='Password' required />
+                            <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Create a password</span>
+                            <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="password" name='password' placeholder='Password' required />
                         </label>
                         {
                             errorMessage &&

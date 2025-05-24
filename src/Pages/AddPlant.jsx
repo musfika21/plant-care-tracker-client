@@ -1,10 +1,13 @@
 import React, { useContext } from 'react';
 import Swal from 'sweetalert2';
 import { AuthContext } from '../Context/AuthContext';
+import { useNavigate } from 'react-router';
 
 const AddPlant = () => {
 
-    const {theme} = useContext(AuthContext)
+    const {theme, user} = useContext(AuthContext);
+    console.log(user)
+    const navigate = useNavigate();
 
     const handleAddPlant = (e) =>{
         e.preventDefault();
@@ -19,7 +22,7 @@ const AddPlant = () => {
             headers: {
                 'content-type' : 'application/json'
             },
-            body: JSON.stringify(newPlant)
+            body: JSON.stringify({...newPlant, userName: user.displayName, userEmail: user.email})
         })
         .then((res) => res.json())
         .then((data) =>{
@@ -27,12 +30,12 @@ const AddPlant = () => {
                     Swal.fire({
                         position: "top-end",
                         icon: "success",
-                        title: "Your work has been saved",
+                        title: "Plant Added Successfully",
                         showConfirmButton: false,
                         timer: 1500
                     });
-                }
-            console.log('after adding in the db', data);
+                    navigate('/')
+            }
         })
     }
 
@@ -101,19 +104,19 @@ const AddPlant = () => {
 
                 {/* health status */}
                 <label className='block'>
-                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Watering Frequency</span>
+                    <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Health Status</span>
                     <input type="text" name="healthStatus" placeholder="Health Status" required className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} />
                 </label>
 
                 {/* user name */}
                 <label className="block">
                     <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Your Name</span>
-                    <input className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="text" placeholder="Enter your name" name='userName' required />
+                    <input className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="text" placeholder="Enter your name" disabled defaultValue={user.displayName} name='userName' required />
                 </label>
                 {/* user email */}
                 <label className="block">
                     <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? 'text-gray-100' : 'text-gray-700'} poetsen`}>Your Email</span>
-                    <input className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="email" placeholder="Enter your email" name='userEmail' required />
+                    <input className={`${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="email" placeholder="Enter your email" disabled defaultValue={user.email} name='userEmail' required />
                 </label>
                 
 

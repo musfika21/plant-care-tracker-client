@@ -92,14 +92,14 @@ const Navbar = () => {
                 {/* nav end */}
                 <div className="navbar-end">
                     <button
-                        className="block text-xl mr-1 md:mr-3"
+                        className="block text-xl mr-1 md:mr-3 cursor-pointer"
                         onClick={toggleTheme}
                     >
                         {theme ? <IoSunny /> : <FaMoon />}
                     </button>
                     {
                         user ? <>
-                            <div className="dropdown dropdown-end" title={user.displayName}>
+                            <div className="dropdown dropdown-end">
                                 <div tabIndex={0} role="button" className="avatar cursor-pointer">
                                     <div className="w-10 rounded-full">
                                         {
@@ -110,7 +110,7 @@ const Navbar = () => {
                                 <ul
                                     tabIndex={0}
                                     className="dropdown-content bg-base-100 rounded-box z-1 mt-3 p-2 shadow w-25">
-                                    <p className='md:text-lg'><Link to='/my-Profile'>Profile</Link></p>
+                                    <p className='md:text-lg'><Link to=''>Profile</Link></p>
                                     <button
                                         onClick={handleSignOut}
                                         className='dark-03 hover:bg-[#485935] hover:dark-01 hover:p-2'>

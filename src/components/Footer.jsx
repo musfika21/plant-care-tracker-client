@@ -8,8 +8,8 @@ const Footer = () => {
     const {theme} = useContext(AuthContext)
 
     return (
-        <div className={`sour-gummy py-4 ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'}`}>
-            <footer className={`footer footer-horizontal footer-center ${theme ? 'dark-02' : 'dark-04'} text-primary-content p-10`}>
+        <div>
+            <footer className={`footer footer-horizontal footer-center ${theme ? 'dark-02' : 'dark-04'} text-primary-content sour-gummy p-10`}>
                 <aside>
                     <div className='w-2/12'>
                         <img src={logo}/>

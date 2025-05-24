@@ -1,11 +1,10 @@
 import React from 'react';
-import PlantCard from './plantCard';
+
 import { Link } from 'react-router';
+import PlantCard from './PlantCard';
 
 const PlantContainer = ({ plants, setPlants }) => {
-    // console.log(plants)
     const recentPlants = plants.slice(-6);
-
 
     return (
         <div className='my-10 max-w-11/12 mx-auto'>
@@ -15,7 +14,7 @@ const PlantContainer = ({ plants, setPlants }) => {
                     recentPlants.map((plant) => <PlantCard
                         key={plant._id}
                         plant={plant}
-                        plants={plants}
+                        plants={recentPlants}
                         setPlants={setPlants}
                     ></PlantCard>)
                 }
