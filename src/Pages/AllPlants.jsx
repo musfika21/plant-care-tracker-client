@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Link, useLoaderData } from "react-router";// For routing to details page
+import { Link} from "react-router";// For routing to details page
 import { AuthContext } from "../Context/AuthContext";
 
 const AllPlants = () => {

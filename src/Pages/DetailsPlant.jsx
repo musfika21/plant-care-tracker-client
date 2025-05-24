@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { Link, useLoaderData, useNavigate } from 'react-router';
+import { Link, useLoaderData } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 import { FcViewDetails } from 'react-icons/fc';
 import { FaRegEdit } from 'react-icons/fa';
@@ -12,7 +12,6 @@ const DetailsPlant = () => {
     const { theme, plants, setPlants } = useContext(AuthContext);
 
     const plant = useLoaderData();
-    const navigate = useNavigate();
     const { _id, photo, plantName, category, description, careLevel, wateringFrequency, lastWatered, nextWatering, healthStatus, userName, userEmail } = plant;
 
     return (

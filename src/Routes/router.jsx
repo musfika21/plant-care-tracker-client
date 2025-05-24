@@ -12,6 +12,8 @@ import Profile from "../Pages/Profile";
 import AllPlants from "../Pages/AllPlants";
 import DetailsPlant from "../Pages/DetailsPlant";
 import Loader from "../components/Loader";
+import PrivateRoutes from "./PrivateRoutes";
+
 
 const Router = createBrowserRouter([
     {
@@ -34,15 +36,15 @@ const Router = createBrowserRouter([
             },
             {
                 path: "/add-Plant",
-                Component: AddPlant,
+                element: <PrivateRoutes><AllPlants></AllPlants></PrivateRoutes>,
             },
             {
                 path: "my-Plants",
-                Component: MyPlants,
+                element: <PrivateRoutes><AllPlants></AllPlants></PrivateRoutes>,
             },
             {
                 path: '/all-Plants',
-                Component: AllPlants,
+                element: <PrivateRoutes><AllPlants></AllPlants></PrivateRoutes>,
                 loader: () => fetch('https://plant-care-tracker-server-navy.vercel.app/plants'),
                 hydrateFallbackElement: <Loader/>
             },
@@ -50,21 +52,17 @@ const Router = createBrowserRouter([
                 path: "/update-Plant/:id",
                 loader: ({params}) => fetch(`https://plant-care-tracker-server-navy.vercel.app/plants/${params.id}`),
                 hydrateFallbackElement: <Loader/>,
-                Component: UpdatePlant
+                element: <PrivateRoutes><UpdatePlant></UpdatePlant></PrivateRoutes>
             },
             {
                 path: '/plant-Details/:id',
                 loader: ({params}) => fetch(`https://plant-care-tracker-server-navy.vercel.app/plants/${params.id}`),
                 hydrateFallbackElement: <Loader/>,
-                Component: DetailsPlant
+                element: <PrivateRoutes><DetailsPlant></DetailsPlant></PrivateRoutes>
             },
             {
                 path: "/*",
                 Component: ErrorPage,
-            },
-            {
-                path: '/my-Profile',
-                Component: Profile
             }
         ],
     },
