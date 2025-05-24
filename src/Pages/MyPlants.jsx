@@ -14,7 +14,7 @@ const MyPlants = () => {
 
     // load specific category according careLevel
     useEffect(() => {
-        fetch(`http://localhost:3000/myPlants?email=${userEmail}`)
+        fetch(`https://plant-care-tracker-server-navy.vercel.app/myPlants?email=${userEmail}`)
             .then((res) => res.json())
             .then((data) => {
                 console.log(data);
@@ -24,7 +24,7 @@ const MyPlants = () => {
     return (
         <div>
             <section className="max-w-6xl mx-auto px-4 py-10">
-            <h2 className={`text-3xl font-bold mb-6 text-center ${theme ? 'text-white' : 'text-green-900'} poetsen`}>
+            <h2 className={`text-3xl font-bold ${theme ? 'dark-02' : 'dark-04'} mb-6 text-center poetsen`}>
                 🌿 My Plants
             </h2>
 
@@ -49,7 +49,6 @@ const MyPlants = () => {
 
                                     <div className="flex gap-2 items-center">
                                         <Link to={`/update-Plant/${p._id}`}><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FaRegEdit />Update</button></Link>
-                                        
                                         <DeleteButton id={p._id} setPlant={setPlant} />
                                     </div>
                                 </div>
@@ -58,6 +57,7 @@ const MyPlants = () => {
                     ))}
                 </div>
             )}
+            
         </section>
         </div>
 

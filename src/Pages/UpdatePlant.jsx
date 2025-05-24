@@ -19,7 +19,7 @@ const UpdatePlant = () => {
         const updatedPlant = Object.fromEntries(formData);
 
         // update plant in the database
-        fetch(`http://localhost:3000/plants/${_id}`, {
+        fetch(`https://plant-care-tracker-server-navy.vercel.app/plants/${_id}`, {
             method: 'PUT',
             headers: {
                 'content-type': 'application/json'

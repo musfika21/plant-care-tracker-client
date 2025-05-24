@@ -15,43 +15,6 @@ const DetailsPlant = () => {
     const navigate = useNavigate();
     const { _id, photo, plantName, category, description, careLevel, wateringFrequency, lastWatered, nextWatering, healthStatus, userName, userEmail } = plant;
 
-    // delete data from the database
-    // const handleDelete = (id, name) => {
-    //     Swal.fire({
-    //         title: `Are you sure you want to delete ${name}?`,
-    //         text: "You won't be able to revert this!",
-    //         icon: "warning",
-    //         showCancelButton: true,
-    //         confirmButtonColor: "#3085d6",
-    //         cancelButtonColor: "#d33",
-    //         confirmButtonText: "Yes, delete it!",
-    //     }).then((result) => {
-    //         if (result.isConfirmed) {
-    //             fetch(`http://localhost:3000/plants/${id}`, {
-    //                 method: 'DELETE'
-    //             })
-    //                 .then((res) => res.json())
-    //                 .then((data) => {
-    //                     console.log('after delete', data);
-    //                     if (data.deletedCount) {
-    //                         Swal.fire({
-    //                             title: "Deleted!",
-    //                             text: "Your Plant has been deleted.",
-    //                             icon: "success",
-    //                         });
-    //                         navigate('/');
-
-    //                         // removing the coffee from the UI
-    //                         const remainingPlants = plants.filter((p) => p._id !== id);
-    //                         setPlants(remainingPlants);
-    //                     }
-    //                 })
-
-    //         }
-    //     });
-    // }
-
-
     return (
         <div>
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 dynapuff">

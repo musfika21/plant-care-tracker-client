@@ -21,7 +21,7 @@ const Router = createBrowserRouter([
             {
                 index: true,
                 Component: Home,
-                loader: () => fetch('http://localhost:3000/plants'),
+                loader: () => fetch('https://plant-care-tracker-server-navy.vercel.app/plants'),
                 hydrateFallbackElement: <Loader/>
             },
             {
@@ -43,18 +43,18 @@ const Router = createBrowserRouter([
             {
                 path: '/all-Plants',
                 Component: AllPlants,
-                loader: () => fetch('http://localhost:3000/plants'),
+                loader: () => fetch('https://plant-care-tracker-server-navy.vercel.app/plants'),
                 hydrateFallbackElement: <Loader/>
             },
             {
                 path: "/update-Plant/:id",
-                loader: ({params}) => fetch(`http://localhost:3000/plants/${params.id}`),
+                loader: ({params}) => fetch(`https://plant-care-tracker-server-navy.vercel.app/plants/${params.id}`),
                 hydrateFallbackElement: <Loader/>,
                 Component: UpdatePlant
             },
             {
                 path: '/plant-Details/:id',
-                loader: ({params}) => fetch(`http://localhost:3000/plants/${params.id}`),
+                loader: ({params}) => fetch(`https://plant-care-tracker-server-navy.vercel.app/plants/${params.id}`),
                 hydrateFallbackElement: <Loader/>,
                 Component: DetailsPlant
             },

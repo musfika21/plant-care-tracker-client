@@ -17,7 +17,7 @@ const AddPlant = () => {
         console.log(newPlant)
         
         // send data to the database
-        fetch('http://localhost:3000/plants', {
+        fetch('https://plant-care-tracker-server-navy.vercel.app/plants', {
             method: 'POST',
             headers: {
                 'content-type' : 'application/json'

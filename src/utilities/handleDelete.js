@@ -1,6 +1,6 @@
 export const deletePlantById = async (id) => {
   try {
-    const response = await fetch(`http://localhost:3000/plants/${id}`, {
+    const response = await fetch(`https://plant-care-tracker-server-navy.vercel.app/plants/${id}`, {
       method: "DELETE",
     });
 
