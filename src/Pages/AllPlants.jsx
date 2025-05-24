@@ -38,7 +38,7 @@ const AllPlants = () => {
                 </label>
                 <div className="min-w-[200px]">
                     <select
-                        className="block w-full rounded-md px-2 py-1 border border-primary shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 disabled:cursor-not-allowed disabled:bg-secondary"
+                        className={`block w-full rounded-md px-2 py-1 border border-[#CADBB7] shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 disabled:cursor-not-allowed disabled:bg-secondary ${theme  ? "bg-gray-50 text-gray-500" : "bg-gray-500 text-gray-50"} `}
                         name="selectedCategory"
                         value={selectedCategory}
                         onChange={handleCategoryChange}
