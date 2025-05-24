@@ -46,8 +46,10 @@ const MyPlants = () => {
 
                                 <div className="flex justify-between items-center mt-4">
                                     <Link to={`/plant-Details/${p._id}`}><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FcViewDetails />View More</button></Link>
+
                                     <div className="flex gap-2 items-center">
                                         <Link to={`/update-Plant/${p._id}`}><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FaRegEdit />Update</button></Link>
+                                        
                                         <DeleteButton id={p._id} setPlant={setPlant} />
                                     </div>
                                 </div>
