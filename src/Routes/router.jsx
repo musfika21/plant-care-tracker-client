@@ -36,7 +36,7 @@ const Router = createBrowserRouter([
             },
             {
                 path: "/add-Plant",
-                element: <PrivateRoutes><AllPlants></AllPlants></PrivateRoutes>,
+                element: <PrivateRoutes><AddPlant></AddPlant></PrivateRoutes>,
             },
             {
                 path: "my-Plants",
