@@ -97,7 +97,7 @@ const Navbar = () => {
                     </button>
                     {
                         user ? <>
-                            <div className="dropdown dropdown-end">
+                            <div className="dropdown dropdown-end ">
                                 <div tabIndex={0} role="button" className="avatar cursor-pointer flex justify-center items-center" title={user?.displayName}>
                                     <div className="w-13 md:w-15 lg: rounded-full">
                                         {

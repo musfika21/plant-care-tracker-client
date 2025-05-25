@@ -54,10 +54,10 @@ const AuthProvider = ({ children }) => {
     }
 
     // update user profile
-    const updateUserInfo = (user, { displayName, photoURL }) => {
-        return updateProfile(user, {
-            displayName: displayName || user.displayName,
-            photoURL: photoURL || user.photoURL
+    const updateUserInfo = ({ displayName, photoURL }) => {
+        return updateProfile(auth.currentUser, {
+            displayName: displayName || auth.currentUser?.displayName,
+            photoURL: photoURL || auth.currentUser?.photoURL
         });
     };
 
@@ -94,6 +94,7 @@ const AuthProvider = ({ children }) => {
     // User Info
     const userInfo = {
         user,
+        setUser,
         createUser,
         updateUserInfo,
         loginUser,
