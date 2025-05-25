@@ -92,7 +92,7 @@ const Navbar = () => {
                 {/* nav end */}
                 <div className="navbar-end">
                     <button
-                        className="block text-xl mr-1 md:mr-3 cursor-pointer"
+                        className="block text-xl mr-1 md:mr-3 cursor-pointer transition delay-75"
                         onClick={toggleTheme}
                     >
                         {theme ? <IoSunny /> : <FaMoon />}
@@ -100,28 +100,38 @@ const Navbar = () => {
                     {
                         user ? <>
                             <div className="dropdown dropdown-end">
-                                <div tabIndex={0} role="button" className="avatar cursor-pointer">
-                                    <div className="w-10 rounded-full">
+                                <div tabIndex={0} role="button" className="avatar cursor-pointer flex justify-center items-center" title={user?.displayName}>
+                                    <div className="w-1/2 rounded-full">
                                         {
-                                            user.photoURL ? <img className='w-10 h-10 sm:w-12 sm:h-12 md:w-15 md:h-15 lg:w-20 lg:h-20 xl:w-23 xl:w-23 rounded-full border-2 border-[#93A267] p-1' src={user?.photoURL} alt='profile picture' /> : <IoPersonCircleOutline className='w-10 h-10 sm:w-12 sm:h-12 md:w-15 md:h-15 lg:w-20 lg:h-20 xl:h-23 xl:w-23' />
+                                            user.photoURL ? (
+                                                <img
+                                                    className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24 rounded-full border-2 border-[#93A267] p-1"
+                                                    src={user.photoURL}
+                                                    alt="profile picture"
+                                                />
+                                            ) : (
+                                                <IoPersonCircleOutline
+                                                    className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24"
+                                                />
+                                            )
                                         }
                                     </div>
                                 </div>
                                 <ul
                                     tabIndex={0}
-                                    className="dropdown-content bg-base-100 rounded-box z-1 mt-3 p-2 shadow w-25">
+                                    className={`dropdown-content rounded-box z-1 mt-3 p-2 shadow w-25 bg-gray-300 text-black`}>
                                     <p className='md:text-lg'><Link to=''>Profile</Link></p>
                                     <button
                                         onClick={handleSignOut}
-                                        className='dark-03 hover:bg-[#485935] hover:dark-01 hover:p-2'>
+                                        className='dark-04 cursor-pointer'>
                                         Lot Out
                                     </button>
                                 </ul>
                             </div>
                         </> : <>
-                            <Link to='/login' className="bg-[#92A267] text-white text-sm px-5 py-1 md:py-2 lg:px-5 lg:text-xl rounded-4xl hover:bg-[#485935]">Login</Link>
+                            <Link to='/login' className="btn bg-[#485935] hover:bg-[#92A267] border-none">Login</Link>
 
-                            <Link to='/register' className="hidden md:inline-block ml-3 bg-[#92A267] text-white text-sm px-4 py-1 md:py-2 lg:px-5 lg:text-xl rounded-4xl hover:bg-[#485935]">Register</Link>
+                            <Link to='/register' className="hidden md:flex items-center ml-3 bg-[#485935] text-white btn border-none text-center hover:bg-[#92A267]">Register</Link>
                         </>
                     }
                 </div>

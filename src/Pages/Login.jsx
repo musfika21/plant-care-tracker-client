@@ -10,6 +10,7 @@ const Login = () => {
     const { loginUser, GoogleLogin, GitHubLogin, theme } = useContext(AuthContext);
     const navigate = useNavigate();
     const location = useLocation();
+    // console.log(location.state)
 
     const handleLogin = (e) => {
         e.preventDefault();
@@ -25,7 +26,7 @@ const Login = () => {
                     icon: "success",
                     draggable: true
                 });
-                navigate(location?.state || "/");
+                navigate(location.state || "/");
             })
             .catch((error) => {
                 toast.error("Something Wrong", {
@@ -92,8 +93,8 @@ const Login = () => {
                             <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Your Password</span>
                             <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="password" placeholder='Enter Your Password' required />
                         </label>
-                        <div class="my-2">
-                            <a href="#" class={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Forgot password</a>
+                        <div className="my-2">
+                            <a href="#" className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Forgot password</a>
                         </div>
                         <input type="submit" className="w-full bg-[#93A267] sour-gummy py-2 rounded-lg md:text-lg text-white hover:bg-[#485935] cursor-pointer" value="Login" />
                     </form>

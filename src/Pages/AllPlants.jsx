@@ -14,7 +14,7 @@ const AllPlants = () => {
         fetch(`https://plant-care-tracker-server-navy.vercel.app/allPlants?careLevel=${selectedCategory}`)
         .then((res) => res.json())
         .then((data) =>{
-            console.log(data)
+            // console.log(data)
                     setPlants(data)
     
         })
