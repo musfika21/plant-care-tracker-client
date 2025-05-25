@@ -101,11 +101,11 @@ const Navbar = () => {
                         user ? <>
                             <div className="dropdown dropdown-end">
                                 <div tabIndex={0} role="button" className="avatar cursor-pointer flex justify-center items-center" title={user?.displayName}>
-                                    <div className="w-1/2 rounded-full">
+                                    <div className="w-13 md:w-15 lg: rounded-full">
                                         {
                                             user.photoURL ? (
                                                 <img
-                                                    className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24 rounded-full border-2 border-[#93A267] p-1"
+                                                    className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 xl:w-24 xl:h-24 rounded-full border-2 lg:border-3 border-[#93A267]"
                                                     src={user.photoURL}
                                                     alt="profile picture"
                                                 />

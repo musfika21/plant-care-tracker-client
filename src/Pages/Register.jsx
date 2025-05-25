@@ -7,7 +7,7 @@ import { toast } from 'react-toastify';
 
 const Register = () => {
 
-    const { createUser, theme } = useContext(AuthContext);
+    const { createUser, theme, updateUserInfo } = useContext(AuthContext);
     const navigate = useNavigate();
 
     const [errorMessage, setErrorMessage] = useState('');
@@ -29,9 +29,9 @@ const Register = () => {
         const form = e.target;
         const formData = new FormData(form);
 
-        const { email, password, ...userProfile } = Object.fromEntries(formData)
+        const { email, password, name, photo, ...userProfile } = Object.fromEntries(formData)
 
-        // console.log(email, password, userProfile)
+        console.log(email, password, userProfile, name, photo)
         const validatePassword = validationOfPassword(password);
         if (validatePassword) {
             setErrorMessage(validatePassword);
@@ -41,11 +41,16 @@ const Register = () => {
         // create user
         createUser(email, password)
             .then((result) => {
-                Swal.fire({
-                    title: "Successfully Registered",
-                    icon: "success",
-                    draggable: true
-                });
+                const user = result.user;
+                // Update user profile
+                updateUserInfo(user, { displayName: name, photoURL: photo })
+                    .then((result) => {
+                        Swal.fire({
+                            title: "Successfully Registered",
+                            icon: "success",
+                            draggable: true
+                        });
+                    })
                 navigate('/');
             })
             .catch((error) => {

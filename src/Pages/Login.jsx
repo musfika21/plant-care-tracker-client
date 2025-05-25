@@ -18,7 +18,7 @@ const Login = () => {
         const formData = new FormData(form);
 
         const { email, password, ...userProfile } = Object.fromEntries(formData);
-
+console.log(email)
         loginUser(email, password)
             .then((result) => {
                 Swal.fire({
@@ -28,8 +28,9 @@ const Login = () => {
                 });
                 navigate(location.state || "/");
             })
+            
             .catch((error) => {
-                toast.error("Something Wrong", {
+                toast.error(`Something Wrong${error.message}`, {
                     position: "top-right",
                     className: "bg-red-100 text-red-800 border border-red-300 font-medium rounded-lg shadow-md px-4 py-3",
                     icon: "❌",
@@ -47,7 +48,7 @@ const Login = () => {
                 });
             })
             .catch((error) => {
-                toast.error("Something Wrong", {
+                toast.error(`Something Wrong${error.message}`, {
                     position: "top-right",
                     className: "bg-red-100 text-red-800 border border-red-300 font-medium rounded-lg shadow-md px-4 py-3",
                     icon: "❌",
@@ -65,7 +66,7 @@ const Login = () => {
                 });
             })
             .catch((error) => {
-                toast.error("Something Wrong", {
+                toast.error(`Something Wrong${error.message}`, {
                     position: "top-right",
                     className: "bg-red-100 text-red-800 border border-red-300 font-medium rounded-lg shadow-md px-4 py-3",
                     icon: "❌",
@@ -87,11 +88,11 @@ const Login = () => {
                         className="mt-8 space-y-4">
                         <label className="block">
                             <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Your Email</span>
-                            <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="email" placeholder="Enter Your Email" inputmode="email" required />
+                            <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="email" name='email' placeholder="Enter Your Email" inputmode="email" required />
                         </label>
                         <label className="block">
                             <span className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Your Password</span>
-                            <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="password" placeholder='Enter Your Password' required />
+                            <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="password" name='password' placeholder='Enter Your Password' required />
                         </label>
                         <div className="my-2">
                             <a href="#" className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Forgot password</a>

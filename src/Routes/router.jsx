@@ -40,11 +40,11 @@ const Router = createBrowserRouter([
             },
             {
                 path: "my-Plants",
-                element: <PrivateRoutes><AllPlants></AllPlants></PrivateRoutes>,
+                element: <PrivateRoutes><MyPlants></MyPlants></PrivateRoutes>,
             },
             {
                 path: '/all-Plants',
-                element: <PrivateRoutes><AllPlants></AllPlants></PrivateRoutes>,
+                Component: AllPlants,
                 loader: () => fetch('https://plant-care-tracker-server-navy.vercel.app/plants'),
                 hydrateFallbackElement: <Loader/>
             },

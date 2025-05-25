@@ -7,7 +7,8 @@ import {
     onAuthStateChanged, 
     signInWithEmailAndPassword, 
     signInWithPopup, 
-    signOut 
+    signOut, 
+    updateProfile
 } from 'firebase/auth';
 import { auth } from '../firebase.init';
 
@@ -51,6 +52,14 @@ const AuthProvider = ({children}) => {
         return signInWithEmailAndPassword(auth, email, password)
     }
 
+    // update user profile
+    const updateUserInfo = (user, { displayName, photoURL }) => {
+        return updateProfile(user, { 
+            displayName: displayName || user.displayName, 
+            photoURL: photoURL || user.photoURL 
+        });
+    };
+
     // Google Login User
     const GoogleLogin = () =>{
         return signInWithPopup(auth, googleProvider);
@@ -80,6 +89,7 @@ const AuthProvider = ({children}) => {
     const userInfo = {
         user,
         createUser,
+        updateUserInfo,
         loginUser,
         GoogleLogin,
         GitHubLogin,

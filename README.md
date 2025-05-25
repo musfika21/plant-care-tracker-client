@@ -1,12 +1,94 @@
-# React + Vite
+# 🌿 Plant Care Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to **Plant Care Tracker**, a full-stack, mobile-responsive web application designed to help users monitor and manage the care of their indoor and outdoor plants.
 
-Currently, two official plugins are available:
+## 🌐 Live Website
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+👉 [Visit Live Site](https://plant-care-tracker-musfika21.netlify.app/)
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Features
+
+- 🔐 **User Authentication** with Email/Password & Google Login.
+- 🌱 **Add, Update, Delete, and View** your personal plants.
+- 📊 **All Plants Dashboard** with sorting and filtering options.
+- 🎯 **Responsive Design** for mobile, tablet, and desktop.
+- 🎨 **Creative UI** with themed plant category design.
+- 💡 **Error/Success Feedback** with SweetAlert2 and Toast.
+- 🌓 **Dark/Light Mode Toggle** for better accessibility.
+- 📅 **Watering Reminders** and Care Level classification.
+- 🧠 **Tech Used**: React, Express.js, MongoDB, TailwindCSS, Lottie.
+
+---
+
+
+## 🧩 Pages & Functionalities
+
+### 🔐 Authentication
+- Login with email/password , Google OAuth and GitHub Auth .
+- Register with secure password validation.
+- Redirect back to requested private route after login.
+- User avatar and logout visible after login.
+
+### 🏠 Home Page
+- Slider with plant care tips (3+ slides).
+- “New Plants” section (6+ cards from DB).
+- Sections like: “Top Plant Care Mistakes”, “Beginner-Friendly Plants”.
+
+### ➕ Add Plant (Private Route)
+- Form with: Image, Plant Name, Category, Care Level, Watering Frequency, Last/Next Water Date, Health, and user info.
+- Dropdowns for category and care level.
+- SweetAlert2/Toast success message.
+
+### 📋 All Plants
+- Display all plant entries in a table.
+- “View Details” button on each row.
+- Sort by Care Level or Next Watering Date.
+
+### 📄 View Details (Private Route)
+- Styled single plant detail page with full info.
+
+### 🌿 My Plants (Private Route)
+- Show plants added by the logged-in user.
+- Buttons to Update or Delete (with confirmation modal).
+
+### ✏️ Update Plant
+- Pre-filled form to update plant info.
+- Success message after updating.
+
+### 🚫 404 Page
+- Custom-designed creative 404 page.
+
+### 🌀 Spinner
+- Loader while fetching data.
+
+---
+
+## 🛠️ Tech Stack
+
+| Frontend | Backend |
+|----------|---------|
+| React | Node.js |
+| React Router DOM | Express.js |
+| TailwindCSS | MongoDB |
+| Firebase Auth | JWT |
+| SweetAlert2 / Toastify | Dotenv |
+| Lottie React | CORS |
+
+---
+
+## ✨ Bonus Features
+
+- 🔁 Sorting by Care Level / Next Water Date.
+- 🌙 Dark / Light Mode Toggle.
+- 📅 Date-fns for date formatting.
+- 🎉 Lottie Animations for UX.
+- 🧠 Tooltips for interactive elements.
+
+---
+
+## 📞 Contact
+
+- Created by [Musfika Iqfat Momo](https://github.com/musfika21)
+- Email: musfikaiqfatmomo2004@gmail.com

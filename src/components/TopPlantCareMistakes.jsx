@@ -18,7 +18,7 @@ const TopPlantCareMistakes = () => {
   return (
     <div className='max-11/12 mx-auto'>
       <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold dark-03 text-center poetsen">🌱 Top Plant Care Mistakes</h2>
-    <div className='flex items-center justify-between'>
+    <div className='flex flex-col md:flex-row items-center justify-between'>
       <div className='max-w-1/3 flex-1'>
         <Lottie animationData={plant} />
       </div>
