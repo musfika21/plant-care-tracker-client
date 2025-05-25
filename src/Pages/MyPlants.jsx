@@ -46,7 +46,7 @@ const MyPlants = () => {
                                 <div className="p-5">
                                     <h3 className="text-xl font-semibold mb-1">{p.plantName}</h3>
                                     <p className="text-sm text-green-600 mb-1 capitalize">{p.category}</p>
-                                    <p className="text-sm mb-2">💧 Water every <span className="font-semibold">{p.wateringFrequency}</span></p>
+                                    <p className="text-sm mb-2">💧 Water <span className="font-semibold">{p.wateringFrequency}</span></p>
 
                                     <div className="flex justify-between items-center mt-4 gap-">
                                         <Link to={`/plant-Details/${p._id}`}><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FcViewDetails />View More</button></Link>
