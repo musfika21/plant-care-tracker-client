@@ -3,14 +3,13 @@ import { FaGithub, FaGoogle } from 'react-icons/fa';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 import Swal from 'sweetalert2';
-import { Bounce, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 
 const Login = () => {
 
     const { loginUser, GoogleLogin, GitHubLogin, theme } = useContext(AuthContext);
     const navigate = useNavigate();
     const location = useLocation();
-    // console.log(location.state)
 
     const handleLogin = (e) => {
         e.preventDefault();
@@ -18,7 +17,7 @@ const Login = () => {
         const formData = new FormData(form);
 
         const { email, password, ...userProfile } = Object.fromEntries(formData);
-console.log(email)
+        console.log(email)
         loginUser(email, password)
             .then((result) => {
                 Swal.fire({
@@ -28,7 +27,7 @@ console.log(email)
                 });
                 navigate(location.state || "/");
             })
-            
+
             .catch((error) => {
                 toast.error(`Something Wrong${error.message}`, {
                     position: "top-right",
@@ -75,7 +74,7 @@ console.log(email)
     }
 
     return (
-        <>
+        <div className='py-5'>
             <section className="px-4 mx-auto max-w-7xl dynapuff my-10 ">
                 <div className="w-full py-6 mx-auto md:w-3/5 lg:w-2/5">
                     <h1 className={`mb-1 text-xl font-medium text-center ${theme ? "text-gray-100" : "text-gray-800"} md:text-3xl poetsen`}>Login Now</h1>
@@ -95,7 +94,7 @@ console.log(email)
                             <input className={`form-input ${theme ? 'bg-[#2E2D2E]' : 'bg-[#FBFBFB]'} w-full p-2 border border-gray-200 focus:outline-[#485935]`} type="password" name='password' placeholder='Enter Your Password' required />
                         </label>
                         <div className="my-2">
-                            <a href="#" className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} poetsen`}>Forgot password</a>
+                            <Link to='/reset-Password' className={`block mb-1 text-sm md:text-lg font-medium ${theme ? "text-gray-50" : "text-gray-700"} hover:underline poetsen`}>Forgot password</Link>
                         </div>
                         <input type="submit" className="w-full bg-[#93A267] sour-gummy py-2 rounded-lg md:text-lg text-white hover:bg-[#485935] cursor-pointer" value="Login" />
                     </form>
@@ -119,7 +118,7 @@ console.log(email)
                     </div>
                 </div>
             </section>
-        </>
+        </div>
     );
 };
 

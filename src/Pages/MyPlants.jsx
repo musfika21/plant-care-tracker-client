@@ -7,9 +7,7 @@ import PlantCard from '../components/PlantCard'
 
 const MyPlants = () => {
     const { theme, user } = useContext(AuthContext);
-    //   const{ _id, plantName} = user;
     const userEmail = user?.email;
-
     const [plant, setPlant] = useState([]);
 
     // load specific category according careLevel
@@ -27,13 +25,12 @@ const MyPlants = () => {
                 <h2 className={`text-3xl font-bold ${theme ? 'dark-02' : 'dark-04'} mb-6 text-center poetsen`}>
                     🌿 My Plants
                 </h2>
-
                 {plant.length === 0 ? (
                     <div>
                         <p className={`text-center ${theme ? "text-gray-200" : "text-gray-500"}`}>You haven't added any plants yet.</p>
                         <div className="flex justify-center mt-3">
                             <Link to='/add-Plant'>
-                                <button className='btn bg-[#485935] hover:bg-[#92A267] border-none'>Add Plants</button>
+                                <button className='btn bg-[#485935] hover:bg-[#92A267] border-none mt-4'>Add Plants</button>
                             </Link>
                         </div>
                     </div>

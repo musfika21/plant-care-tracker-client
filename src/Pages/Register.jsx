@@ -65,7 +65,7 @@ const Register = () => {
 
 
     return (
-        <>
+        <div className='py-5'>
             <section className="px-4 mx-auto max-w-7xl dynapuff mt-10">
                 <div className="w-full py-6 mx-auto md:w-3/5 lg:w-2/5">
                     <h1 className={`mb-1 text-xl font-medium text-center ${theme ? "text-gray-100" : "text-gray-800"} md:text-3xl poetsen`}>Create your Free Account</h1>
@@ -114,7 +114,7 @@ const Register = () => {
                 </div>
             </section>
 
-        </>
+        </div>
     );
 };
 

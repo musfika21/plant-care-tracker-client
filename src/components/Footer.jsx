@@ -5,14 +5,14 @@ import { useContext } from 'react';
 import { AuthContext } from '../Context/AuthContext';
 
 const Footer = () => {
-    const {theme} = useContext(AuthContext)
+    const { theme } = useContext(AuthContext);
 
     return (
         <div>
             <footer className={`footer footer-horizontal footer-center ${theme ? 'dark-02' : 'dark-04'} text-primary-content sour-gummy p-10`}>
                 <aside>
                     <div className='w-2/12'>
-                        <img src={logo}/>
+                        <img src={logo} />
                     </div>
                     <p className="font-bold">
                         Plant Care Tracker

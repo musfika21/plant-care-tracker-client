@@ -6,19 +6,17 @@ import { AuthContext } from '../Context/AuthContext';
 import { ToastContainer } from 'react-toastify';
 
 const MainLayout = () => {
-    const {theme} = useContext(AuthContext);
+    const { theme } = useContext(AuthContext);
     return (
         <>
-            <Navbar/>
-            <div className={`${theme  && 'dark'} min-h-[calc(100vh-427px)]`}>
-                <Outlet/>
-                <ToastContainer/>
+            <Navbar />
+            <div className={`${theme && 'dark'} min-h-[calc(100vh-427px)]`}>
+                <Outlet />
+                <ToastContainer />
             </div>
-            <Footer/>
+            <Footer />
         </>
     );
 };
 
 export default MainLayout;
-
-// min-h-[calc(100vh-255px)]

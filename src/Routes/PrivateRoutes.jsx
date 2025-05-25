@@ -5,14 +5,14 @@ import { AuthContext } from '../Context/AuthContext';
 
 const PrivateRoutes = ({ children }) => {
 
-    const {user, loading} = useContext(AuthContext);
+    const { user, loading } = useContext(AuthContext);
     const location = useLocation();
 
-    if(loading){
-        return <Loader/>
+    if (loading) {
+        return <Loader />
     }
-    
-    if(!user){
+
+    if (!user) {
         return <Navigate state={location?.pathname} to='/login'></Navigate>
     }
 

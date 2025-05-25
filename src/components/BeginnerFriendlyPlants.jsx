@@ -21,7 +21,7 @@ const plants = [
 
 const BeginnerFriendlyPlants = () => {
 
-    const{theme} = useContext(AuthContext);
+    const { theme } = useContext(AuthContext);
 
     return (
         <section className="max-w-11/12 mx-auto py-10 dynapuff">
@@ -30,8 +30,8 @@ const BeginnerFriendlyPlants = () => {
                 {plants.map((plant, index) => (
                     <div key={index} className="bg-[#cde6af28] rounded-xl shadow p-4 hover:shadow-lg transition">
                         <img src={plant.image} alt={plant.name} className="w-full object-cover rounded-md mb-4" />
-                        <h3 className={`text-sm md:text-lg font-semibold ${theme? "dark-03" : "dark-04"}`}>{plant.name}</h3>
-                        <p className={` ${theme? "dark-02" : "dark-03"} text-xs md:text-sm`}>{plant.description}</p>
+                        <h3 className={`text-sm md:text-lg font-semibold ${theme ? "dark-03" : "dark-04"}`}>{plant.name}</h3>
+                        <p className={` ${theme ? "dark-02" : "dark-03"} text-xs md:text-sm`}>{plant.description}</p>
                     </div>
                 ))}
             </div>

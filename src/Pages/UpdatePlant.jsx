@@ -36,7 +36,7 @@ const UpdatePlant = () => {
                         showConfirmButton: false,
                         timer: 1500
                     });
-                    
+
                 }
                 navigate('/')
             })

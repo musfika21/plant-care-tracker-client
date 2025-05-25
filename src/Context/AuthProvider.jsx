@@ -1,86 +1,99 @@
 import React, { useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext';
-import { 
+import {
     createUserWithEmailAndPassword,
-    GithubAuthProvider, 
-    GoogleAuthProvider, 
-    onAuthStateChanged, 
-    signInWithEmailAndPassword, 
-    signInWithPopup, 
-    signOut, 
+    GithubAuthProvider,
+    GoogleAuthProvider,
+    onAuthStateChanged,
+    sendPasswordResetEmail,
+    signInWithEmailAndPassword,
+    signInWithPopup,
+    signOut,
     updateProfile
 } from 'firebase/auth';
 import { auth } from '../firebase.init';
 
-const AuthProvider = ({children}) => {
+const AuthProvider = ({ children }) => {
 
     // PROVIDER
     const googleProvider = new GoogleAuthProvider();
     const githubProvider = new GithubAuthProvider();
 
     // STATES
-    const [ user, setUser ] = useState(null);
-    const [ theme, setTheme ] = useState(false);
+    const [user, setUser] = useState(null);
+    const [theme, setTheme] = useState(false);
+    const [loading, setLoading] = useState(true);
 
     // theme in the local storage
-    useEffect(() =>{
+    useEffect(() => {
         const savedTheme = localStorage.getItem('theme');
-        if(savedTheme){
-            setTheme( savedTheme === 'dark' );
+        if (savedTheme) {
+            setTheme(savedTheme === 'dark');
         }
     }, []);
 
     // toggle theme
     const toggleTheme = () => {
-    setTheme((prevDark) => {
-      const newTheme = !prevDark ? "dark" : "light";
-      localStorage.setItem("theme", newTheme);
-      return !prevDark;
-    });
-  };
-  useEffect(() => {
-  document.body.className = theme ? 'dark' : '';
-}, [theme]);
+        setTheme((prevDark) => {
+            const newTheme = !prevDark ? "dark" : "light";
+            localStorage.setItem("theme", newTheme);
+            return !prevDark;
+        });
+    };
+    useEffect(() => {
+        document.body.className = theme ? 'dark' : '';
+    }, [theme]);
 
     // create a user with email and password
-    const createUser = (email, password) =>{
+    const createUser = (email, password) => {
+        setLoading(true);
         return createUserWithEmailAndPassword(auth, email, password)
     };
 
     // Login User
-    const loginUser = (email, password) =>{
+    const loginUser = (email, password) => {
+        setLoading(true);
         return signInWithEmailAndPassword(auth, email, password)
     }
 
     // update user profile
     const updateUserInfo = (user, { displayName, photoURL }) => {
-        return updateProfile(user, { 
-            displayName: displayName || user.displayName, 
-            photoURL: photoURL || user.photoURL 
+        return updateProfile(user, {
+            displayName: displayName || user.displayName,
+            photoURL: photoURL || user.photoURL
         });
     };
 
     // Google Login User
-    const GoogleLogin = () =>{
+    const GoogleLogin = () => {
+        setLoading(true);
         return signInWithPopup(auth, googleProvider);
     }
 
     // GitHub Login User
-    const GitHubLogin = () =>{
+    const GitHubLogin = () => {
+        setLoading(true);
         return signInWithPopup(auth, githubProvider);
     }
 
+    // reset password
+    const resetPassword = (email) => {
+        setLoading(true);
+        return sendPasswordResetEmail(auth, email)
+    }
+
     // Logout User
-    const logout = () =>{
+    const logout = () => {
+        setLoading(true);
         return signOut(auth);
     }
 
     // Observer
-    useEffect(() =>{
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) =>{
+    useEffect(() => {
+        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser)
         });
-        return () =>{
+        return () => {
             unsubscribe();
         }
     })
@@ -89,17 +102,20 @@ const AuthProvider = ({children}) => {
     const userInfo = {
         user,
         createUser,
+        loading,
+        setLoading,
         updateUserInfo,
         loginUser,
         GoogleLogin,
         GitHubLogin,
+        resetPassword,
         theme,
         toggleTheme,
         logout
     };
 
     return <AuthContext.Provider value={userInfo}>
-            {children}
-        </AuthContext.Provider>;
+        {children}
+    </AuthContext.Provider>;
 };
 export default AuthProvider;

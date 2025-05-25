@@ -6,13 +6,13 @@ import { Link } from 'react-router';
 import { AuthContext } from '../Context/AuthContext';
 import DeleteButton from './DeleteButton';
 
-const PlantCard = ({plant, plants, setPlants}) => {
+const PlantCard = ({ plant, plants, setPlants }) => {
 
-    const{theme} = useContext(AuthContext);
+    const { theme } = useContext(AuthContext);
 
-    const {_id, plantName, photo, description} = plant;
-     const cutDescription = description.slice(0, 46);
-    // console.log(plant)
+    const { _id, plantName, photo, description } = plant;
+    const cutDescription = description.slice(0, 46);
+
     return (
         <div>
             <div className={`w-full rounded-md shadow-md`}>
@@ -25,7 +25,7 @@ const PlantCard = ({plant, plants, setPlants}) => {
                     <div className='flex justify-between'>
                         <Link to={`/plant-Details/${_id}`}><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FcViewDetails />View More</button></Link>
                         <Link to={`/update-Plant/${_id}`}><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FaRegEdit />Update</button></Link>
-                        <DeleteButton  id={_id} name={plantName} plants={plants} setPlants={setPlants}/>
+                        <DeleteButton id={_id} name={plantName} plants={plants} setPlants={setPlants} />
                     </div>
                 </div>
             </div>

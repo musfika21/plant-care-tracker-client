@@ -1,32 +1,25 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Link} from "react-router";// For routing to details page
+import { Link } from "react-router";// For routing to details page
 import { AuthContext } from "../Context/AuthContext";
 
 const AllPlants = () => {
     const { theme } = useContext(AuthContext)
-    // const plants = useLoaderData();
-    // console.log(user)
     const [selectedCategory, setSelectedCategory] = useState('');
     const [plants, setPlants] = useState([]);
 
     // load specific category according careLevel
-    useEffect(() =>{
+    useEffect(() => {
         fetch(`https://plant-care-tracker-server-navy.vercel.app/allPlants?careLevel=${selectedCategory}`)
-        .then((res) => res.json())
-        .then((data) =>{
-            // console.log(data)
-                    setPlants(data)
-    
-        })
+            .then((res) => res.json())
+            .then((data) => {
+                setPlants(data)
+            })
     }, [setPlants, selectedCategory])
 
     const handleCategoryChange = (event) => {
         console.log(event.target.value);
         setSelectedCategory(event.target.value);
     };
-
-
-
 
     return (
         <section className="px-4 py-10 max-w-6xl mx-auto">
@@ -38,7 +31,7 @@ const AllPlants = () => {
                 </label>
                 <div className="min-w-[200px]">
                     <select
-                        className={`block w-full rounded-md px-2 py-1 border border-[#] shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 disabled:cursor-not-allowed disabled:bg-secondary ${theme  ? "bg-gray-50 text-gray-500" : "bg-gray-500 text-gray-50"} `}
+                        className={`block w-full rounded-md px-2 py-1 border border-[#] shadow-sm focus:border-primary focus:ring focus:ring-primary focus:ring-opacity-50 disabled:cursor-not-allowed disabled:bg-secondary ${theme ? "bg-gray-50 text-gray-500" : "bg-gray-500 text-gray-50"} `}
                         name="selectedCategory"
                         value={selectedCategory}
                         onChange={handleCategoryChange}

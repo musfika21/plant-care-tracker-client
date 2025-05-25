@@ -62,7 +62,7 @@ const DetailsPlant = () => {
                         </div>
                         <div className='flex justify-between text-black mt-3'>
                             <Link to={`/update-Plant/${_id}`}><button className='btn bg-[#92A267] hover:bg-[#485935] border-none'><FaRegEdit />Update</button></Link>
-                            <DeleteButton id={_id} name={plantName} plants={plants} setPlants={setPlants}/>
+                            <DeleteButton id={_id} name={plantName} plants={plants} setPlants={setPlants} />
                         </div>
                     </div>
                 </div>

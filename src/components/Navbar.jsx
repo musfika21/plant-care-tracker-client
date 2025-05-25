@@ -9,8 +9,6 @@ import { FaMoon } from 'react-icons/fa';
 const Navbar = () => {
 
     const { user, logout, theme, toggleTheme } = useContext(AuthContext);
-    // console.log(user?.photoURL)
-    // console.log(user)
 
     const links = <>
         <li className='text-lg'>
@@ -120,7 +118,7 @@ const Navbar = () => {
                                 <ul
                                     tabIndex={0}
                                     className={`dropdown-content rounded-box z-1 mt-3 p-2 shadow w-25 bg-gray-300 text-black`}>
-                                    <p className='md:text-lg'><Link to=''>Profile</Link></p>
+                                    <p className='md:text-lg'><Link to=''>{user.displayName}</Link></p>
                                     <button
                                         onClick={handleSignOut}
                                         className='dark-04 cursor-pointer'>
@@ -130,7 +128,6 @@ const Navbar = () => {
                             </div>
                         </> : <>
                             <Link to='/login' className="btn bg-[#485935] hover:bg-[#92A267] border-none">Login</Link>
-
                             <Link to='/register' className="hidden md:flex items-center ml-3 bg-[#485935] text-white btn border-none text-center hover:bg-[#92A267]">Register</Link>
                         </>
                     }

@@ -10,7 +10,7 @@ const Carousel = () => {
                 {/* Slide 1 */}
                 <div id="slide1" className="carousel-item relative w-full">
                     <img src={carousel1} className="w-full object-cover relative" />
-                     <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-black to-gray-500 opacity-30 flex justify-center items-center"></div>
+                    <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-black to-gray-500 opacity-30 flex justify-center items-center"></div>
                     <div className="absolute inset-0 bg-opacity-40 flex flex-col justify-center items-center text-white px-4">
                         <h2 className="text-lg md:text-2xl lg:text-4xl xl:text-6xl font-bold mb-2 text-center poetsen">Don't Over water Your Plants!</h2>
                         <p className="text-xs md:text-sm lg:text-lg xl:text-xl max-w-xl text-center sour-gummy">

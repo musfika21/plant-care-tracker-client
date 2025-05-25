@@ -3,37 +3,40 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-.poetsen{
+.poetsen {
   font-family: "Poetsen One", sans-serif;
 }
 
-.sour-gummy{
+.sour-gummy {
   font-family: "Sour Gummy", sans-serif;
 }
 
-.dynapuff{
+.dynapuff {
   font-family: "DynaPuff", system-ui;
 }
 
-body{
+body {
   background-color: white;
   color: black;
 }
 
-.dark{
+.dark {
   background-color: rgba(0, 0, 0, 0.726);
   color: white;
 }
 
-.dark-01{
-    color: #FBFBFB;
+.dark-01 {
+  color: #FBFBFB;
 }
-.dark-02{
-    color: #CADBB7;
+
+.dark-02 {
+  color: #CADBB7;
 }
-.dark-03{
-    color: #93A267;
+
+.dark-03 {
+  color: #93A267;
 }
-.dark-04{
-    color: #485935;
+
+.dark-04 {
+  color: #485935;
 }

@@ -5,24 +5,21 @@ import BeginnerFriendlyPlants from '../components/BeginnerFriendlyPlants';
 import { useLoaderData } from 'react-router';
 import PlantContainer from '../components/PlantContainer';
 
-
 const Home = () => {
 
     const plantsCollection = useLoaderData();
-    // console.log(plantsCollection)
-
-    const [ plants, setPlants] = useState(plantsCollection)
+    const [plants, setPlants] = useState(plantsCollection)
 
     return (
         <div>
-            <Carousel/>
+            <Carousel />
             <PlantContainer
-                plantsCollection = {plantsCollection}
-                plants = {plants}
-                setPlants = {setPlants}
+                plantsCollection={plantsCollection}
+                plants={plants}
+                setPlants={setPlants}
             />
-            <TopPlantCareMistakes/>
-            <BeginnerFriendlyPlants/>
+            <TopPlantCareMistakes />
+            <BeginnerFriendlyPlants />
         </div>
     );
 };

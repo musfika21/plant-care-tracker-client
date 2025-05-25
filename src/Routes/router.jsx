@@ -13,6 +13,7 @@ import AllPlants from "../Pages/AllPlants";
 import DetailsPlant from "../Pages/DetailsPlant";
 import Loader from "../components/Loader";
 import PrivateRoutes from "./PrivateRoutes";
+import ResetPassword from "../Pages/ResetPassword";
 
 
 const Router = createBrowserRouter([
@@ -24,11 +25,15 @@ const Router = createBrowserRouter([
                 index: true,
                 Component: Home,
                 loader: () => fetch('https://plant-care-tracker-server-navy.vercel.app/plants'),
-                hydrateFallbackElement: <Loader/>
+                hydrateFallbackElement: <Loader />
             },
             {
                 path: "/login",
                 Component: Login,
+            },
+            {
+                path: "/reset-Password",
+                Component: ResetPassword
             },
             {
                 path: "/register",
@@ -46,18 +51,18 @@ const Router = createBrowserRouter([
                 path: '/all-Plants',
                 Component: AllPlants,
                 loader: () => fetch('https://plant-care-tracker-server-navy.vercel.app/plants'),
-                hydrateFallbackElement: <Loader/>
+                hydrateFallbackElement: <Loader />
             },
             {
                 path: "/update-Plant/:id",
-                loader: ({params}) => fetch(`https://plant-care-tracker-server-navy.vercel.app/plants/${params.id}`),
-                hydrateFallbackElement: <Loader/>,
+                loader: ({ params }) => fetch(`https://plant-care-tracker-server-navy.vercel.app/plants/${params.id}`),
+                hydrateFallbackElement: <Loader />,
                 element: <PrivateRoutes><UpdatePlant></UpdatePlant></PrivateRoutes>
             },
             {
                 path: '/plant-Details/:id',
-                loader: ({params}) => fetch(`https://plant-care-tracker-server-navy.vercel.app/plants/${params.id}`),
-                hydrateFallbackElement: <Loader/>,
+                loader: ({ params }) => fetch(`https://plant-care-tracker-server-navy.vercel.app/plants/${params.id}`),
+                hydrateFallbackElement: <Loader />,
                 element: <PrivateRoutes><DetailsPlant></DetailsPlant></PrivateRoutes>
             },
             {
