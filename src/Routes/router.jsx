@@ -8,7 +8,6 @@ import AddPlant from "../Pages/AddPlant";
 import MyPlants from "../Pages/MyPlants";
 import UpdatePlant from "../Pages/UpdatePlant";
 import ErrorPage from "../Pages/ErrorPage";
-import Profile from "../Pages/Profile";
 import AllPlants from "../Pages/AllPlants";
 import DetailsPlant from "../Pages/DetailsPlant";
 import Loader from "../components/Loader";
