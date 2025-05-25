@@ -3,7 +3,7 @@ import Swal from 'sweetalert2';
 import { AuthContext } from '../Context/AuthContext';
 import { useNavigate } from 'react-router';
 
-const AddPlant = ({ setPlants }) => {
+const AddPlant = () => {
     const { theme, user } = useContext(AuthContext);
     const navigate = useNavigate();
 
@@ -23,10 +23,6 @@ const AddPlant = ({ setPlants }) => {
             .then((res) => res.json())
             .then((data) => {
                 if (data.insertedId) {
-                    setPlants((prevPlants) => [
-                        ...prevPlants,
-                        { ...newPlant, _id: data.insertedId, userName: user.displayName, userEmail: user.email }
-                    ]);
                     Swal.fire({
                         position: "top-end",
                         icon: "success",
